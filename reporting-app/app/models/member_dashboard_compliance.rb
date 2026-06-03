@@ -114,6 +114,15 @@ class MemberDashboardCompliance
     income_data && income_data[:income_percent_of_requirement]
   end
 
+  # Hours progress toward the monthly community-engagement requirement, as a Float
+  # in 0.0..100.0. Mirrors +income_percent_of_requirement+ so the member dashboard can
+  # show how close a recipient is to meeting their required hours (a progress bar),
+  # not only the raw +hours_needed+ count — members report not knowing how much more
+  # they need before the deadline. Always available (hours are not income-gated).
+  def hours_percent_of_requirement
+    percent_toward_requirement((total_hours_reported || 0).to_f, (target_hours || 0).to_f)
+  end
+
   def period_start_on
     income_data && income_data[:period_start_on]
   end
